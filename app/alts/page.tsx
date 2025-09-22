@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Google from '../images/google.png';
+import Google from '../images/Google.png';
 import Apple from '../images/Apple.png';
 
 function Alts() {
