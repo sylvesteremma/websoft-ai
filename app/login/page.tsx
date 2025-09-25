@@ -1,87 +1,91 @@
-'use client';
-import React, { useEffect, useRef, useState } from 'react';
-import Divider from '../divider/page';
-import Alts from '../alts/page';
-import Footer from '../footer/page';
-import NoAccount from '../noAccount/page';
-import Successful from '../successfull/successful'; // adjust path if your file lives elsewhere
+"use client";
+import React, { useEffect, useRef, useState } from "react";
+import Divider from "../divider/page";
+import Alts from "../alts/page";
+import Footer from "../footer/page";
+import NoAccount from "../../components/noAccount/page";
+import Successful from "../successfull/page"; // adjust path if your file lives elsewhere
 
 function Login() {
   const [signUp, setSignUp] = useState(false);
-  const [forgotStep, setForgotStep] = useState<'none' | 'reset' | 'confirmEmail'>('none');
-  const [signUpStep, setSignUpStep] = useState<'form' | 'otp' | 'verified'>('form');
-  const [otp, setOtp] = useState<string[]>(['', '', '', '', '']);
+  const [forgotStep, setForgotStep] = useState<
+    "none" | "reset" | "confirmEmail"
+  >("none");
+  const [signUpStep, setSignUpStep] = useState<"form" | "otp" | "verified">(
+    "form"
+  );
+  const [otp, setOtp] = useState<string[]>(["", "", "", "", ""]);
   const otpRefs = useRef<Array<HTMLInputElement | null>>([]);
 
   // reset/password/confirm-email states (controlled)
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [confirmEmail, setConfirmEmail] = useState('');
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [confirmEmail, setConfirmEmail] = useState("");
 
   // sign-in controlled inputs
-  const [loginEmail, setLoginEmail] = useState('');
-  const [loginPassword, setLoginPassword] = useState('');
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
   const [remindMe, setRemindMe] = useState(false);
 
   // sign-up controlled inputs
-  const [signupEmail, setSignupEmail] = useState('');
-  const [signupUsername, setSignupUsername] = useState('');
-  const [signupPassword, setSignupPassword] = useState('');
+  const [signupEmail, setSignupEmail] = useState("");
+  const [signupUsername, setSignupUsername] = useState("");
+  const [signupPassword, setSignupPassword] = useState("");
 
-  const [error, setError] = useState('');
-  const [info, setInfo] = useState('');
+  const [error, setError] = useState("");
+  const [info, setInfo] = useState("");
 
   const handleToggle = () => {
     setSignUp(!signUp);
-    setForgotStep('none');
-    setSignUpStep('form');
+    setForgotStep("none");
+    setSignUpStep("form");
     clearFields();
   };
 
   function clearFields() {
-    setNewPassword('');
-    setConfirmPassword('');
-    setConfirmEmail('');
-    setError('');
-    setInfo('');
-    setOtp(['', '', '', '', '']);
+    setNewPassword("");
+    setConfirmPassword("");
+    setConfirmEmail("");
+    setError("");
+    setInfo("");
+    setOtp(["", "", "", "", ""]);
     otpRefs.current = [];
 
     // login/sign-up/reset UI fields
-    setLoginEmail('');
-    setLoginPassword('');
+    setLoginEmail("");
+    setLoginPassword("");
     setRemindMe(false);
 
-    setSignupEmail('');
-    setSignupUsername('');
-    setSignupPassword('');
+    setSignupEmail("");
+    setSignupUsername("");
+    setSignupPassword("");
   }
 
   // Reset password handlers
   const handleResetSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError('');
+    setError("");
     if (!newPassword || !confirmPassword) {
-      setError('Please fill both password fields.');
+      setError("Please fill both password fields.");
       return;
     }
     if (newPassword !== confirmPassword) {
-      setError('Passwords do not match.');
+      setError("Passwords do not match.");
       return;
     }
-    setForgotStep('confirmEmail');
+    setForgotStep("confirmEmail");
   };
 
   const handleConfirmEmailSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError('');
+    setError("");
     if (!confirmEmail) {
-      setError('Please enter your email.');
+      setError("Please enter your email.");
       return;
     }
     // TODO: call API to finalize reset
-    setInfo('Password reset successful. You can now sign in.');
-    setForgotStep('none');
+    setInfo("Password reset successful. You can now sign in.");
+    setForgotStep("none");
     clearFields();
   };
 
@@ -89,23 +93,23 @@ function Login() {
   const handleSignUpSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // you might validate signupEmail/signupUsername/signupPassword here
-    setSignUpStep('otp');
-    setError('');
+    setSignUpStep("otp");
+    setError("");
   };
 
   const handleOtpSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError('');
-    if (!otp.every((d) => d !== '')) {
-      setError('Please enter the full 5-digit OTP.');
+    setError("");
+    if (!otp.every((d) => d !== "")) {
+      setError("Please enter the full 5-digit OTP.");
       return;
     }
-    setSignUpStep('verified');
-    setError('');
+    setSignUpStep("verified");
+    setError("");
   };
 
   useEffect(() => {
-    if (signUpStep === 'otp') {
+    if (signUpStep === "otp") {
       // focus first OTP input
       const firstInput = otpRefs.current[0];
       firstInput?.focus();
@@ -113,7 +117,7 @@ function Login() {
   }, [signUpStep]);
 
   const handleOtpChange = (value: string, idx: number) => {
-    const digit = value.replace(/[^0-9]/g, '').slice(0, 1);
+    const digit = value.replace(/[^0-9]/g, "").slice(0, 1);
     const newOtp = [...otp];
     newOtp[idx] = digit;
     setOtp(newOtp);
@@ -122,27 +126,33 @@ function Login() {
     }
   };
 
-  const handleOtpKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, idx: number) => {
-    if (e.key === 'Backspace') {
-      if (otp[idx] === '' && idx > 0) {
+  const handleOtpKeyDown = (
+    e: React.KeyboardEvent<HTMLInputElement>,
+    idx: number
+  ) => {
+    if (e.key === "Backspace") {
+      if (otp[idx] === "" && idx > 0) {
         otpRefs.current[idx - 1]?.focus();
       } else {
         const newOtp = [...otp];
-        newOtp[idx] = '';
+        newOtp[idx] = "";
         setOtp(newOtp);
       }
-    } else if (e.key === 'ArrowLeft' && idx > 0) {
+    } else if (e.key === "ArrowLeft" && idx > 0) {
       otpRefs.current[idx - 1]?.focus();
-    } else if (e.key === 'ArrowRight' && idx < otp.length - 1) {
+    } else if (e.key === "ArrowRight" && idx < otp.length - 1) {
       otpRefs.current[idx + 1]?.focus();
     }
   };
 
   const handleOtpPaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
     e.preventDefault();
-    const paste = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 5);
+    const paste = e.clipboardData
+      .getData("text")
+      .replace(/\D/g, "")
+      .slice(0, 5);
     if (!paste) return;
-    const newOtp = ['', '', '', '', ''];
+    const newOtp = ["", "", "", "", ""];
     for (let i = 0; i < paste.length; i++) {
       newOtp[i] = paste[i];
     }
@@ -153,10 +163,12 @@ function Login() {
 
   return (
     <div className="flex flex-col gap-4 items-center h-screen">
-      {forgotStep === 'reset' ? (
+      {forgotStep === "reset" ? (
         <>
           <div className="font-bold mt-12">Choose a New Password</div>
-          <div className="text-gray-300 text-sm">Please choose a new password</div>
+          <div className="text-gray-300 text-sm">
+            Please choose a new password
+          </div>
           <form onSubmit={handleResetSubmit} className="w-full max-w-sm">
             <input
               placeholder="New Password"
@@ -184,20 +196,23 @@ function Login() {
             <div
               className="text-sm mt-10 text-gray-500 text-center m-2 w-85 cursor-pointer"
               onClick={() => {
-                setForgotStep('none');
+                setForgotStep("none");
                 clearFields();
               }}
             >
               <div className="justify-center items-center">
-                Dont want to continue? <span className="text-indigo-500">Sign in</span>
+                Dont want to continue?{" "}
+                <span className="text-indigo-500">Sign in</span>
               </div>
             </div>
           </form>
         </>
-      ) : forgotStep === 'confirmEmail' ? (
+      ) : forgotStep === "confirmEmail" ? (
         <>
           <div className="font-bold mt-12">Enter your Email</div>
-          <div className="text-gray-300 text-sm">We will send you a confirmation code</div>
+          <div className="text-gray-300 text-sm">
+            We will send you a confirmation code
+          </div>
           <form onSubmit={handleConfirmEmailSubmit} className="w-full max-w-sm">
             <input
               placeholder="Email"
@@ -218,21 +233,24 @@ function Login() {
             <div
               className="text-sm mt-10 text-gray-500 text-center m-2 w-85 cursor-pointer"
               onClick={() => {
-                setForgotStep('none');
+                setForgotStep("none");
                 clearFields();
               }}
             >
               <div className="justify-center items-center">
-                Dont want to continue? <span className="text-indigo-500">Sign in</span>
+                Dont want to continue?{" "}
+                <span className="text-indigo-500">Sign in</span>
               </div>
             </div>
           </form>
         </>
       ) : signUp ? (
-        signUpStep === 'form' ? (
+        signUpStep === "form" ? (
           <>
             <div className="font-bold mt-12">Sign Up</div>
-            <div className="text-gray-300 text-sm">Create an account to get started</div>
+            <div className="text-gray-300 text-sm">
+              Create an account to get started
+            </div>
             <form onSubmit={handleSignUpSubmit} className="w-full max-w-sm">
               <input
                 placeholder="Email or Phone number"
@@ -265,12 +283,18 @@ function Login() {
                 Sign up
               </button>
             </form>
-            <NoAccount handleToggle={handleToggle} text="Already have an account?" linkText="Sign in" />
+            <NoAccount
+              handleToggle={handleToggle}
+              text="Already have an account?"
+              linkText="Sign in"
+            />
           </>
-        ) : signUpStep === 'otp' ? (
+        ) : signUpStep === "otp" ? (
           <>
             <div className="font-bold mt-12">Enter verification code</div>
-            <div className="text-gray-300 text-sm">Please enter the 5-digit OTP sent to your email</div>
+            <div className="text-gray-300 text-sm">
+              Please enter the 5-digit OTP sent to your email
+            </div>
             <form onSubmit={handleOtpSubmit} className="w-full max-w-sm">
               <div className="mt-5 text-xs ml-1 text-gray-300">
                 <span>Enter verification code here</span>
@@ -294,7 +318,9 @@ function Login() {
                   />
                 ))}
               </div>
-              {error && <p className="text-red-500 text-sm ml-2 mt-2">{error}</p>}
+              {error && (
+                <p className="text-red-500 text-sm ml-2 mt-2">{error}</p>
+              )}
               <button
                 type="submit"
                 className="h-10 w-94 mt-20 text-sm text-white rounded-lg px-4 bg-[linear-gradient(90deg,#1D2588_0%,#474BE0_67.3%,#474BE0_67.31%,#7788E2_97.16%)] cursor-pointer"
@@ -303,7 +329,8 @@ function Login() {
               </button>
               <div className="justify-center items-center">
                 <div className="text-sm mt-10 text-gray-500 text-center m-2 w-85 cursor-pointer">
-                  Didnt receive the code? <span className="text-indigo-500">Resend</span>
+                  Didnt receive the code?{" "}
+                  <span className="text-indigo-500">Resend</span>
                 </div>
               </div>
             </form>
@@ -312,13 +339,17 @@ function Login() {
           <>
             <Successful />
             <div className="flex flex-col items-center justify-center">
-              <div className="font-bold mt-1 text-gray-500 text-2xl">Verified</div>
+              <div className="font-bold mt-1 text-gray-500 text-2xl">
+                Verified
+              </div>
             </div>
-            <div className="text-gray-300 text-sm mt-2">Your account has been verified successfully </div>
+            <div className="text-gray-300 text-sm mt-2">
+              Your account has been verified successfully{" "}
+            </div>
             <button
               onClick={() => {
                 setSignUp(false);
-                setSignUpStep('form');
+                setSignUpStep("form");
                 clearFields();
               }}
               className="h-10 w-85 mt-6 text-sm text-white rounded-lg px-4 bg-[linear-gradient(90deg,#1D2588_0%,#474BE0_67.3%,#474BE0_67.31%,#7788E2_97.16%)] cursor-pointer"
@@ -330,8 +361,15 @@ function Login() {
       ) : (
         <>
           <div className="font-bold mt-12">Sign In</div>
-          <div className="text-gray-300 text-sm">Welcome back, please login your credentials</div>
-          <form className="w-full max-w-sm" onSubmit={(e) => { e.preventDefault(); /* handle actual sign-in here */ }}>
+          <div className="text-gray-300 text-sm">
+            Welcome back, please login your credentials
+          </div>
+          <form
+            className="w-full max-w-sm"
+            onSubmit={(e) => {
+              e.preventDefault(); /* handle actual sign-in here */
+            }}
+          >
             <input
               placeholder="Email"
               className="w-85 h-10 border border-gray-300 m-1 rounded-lg pl-2"
@@ -357,7 +395,7 @@ function Login() {
               <span
                 className="text-indigo-500 text-sm m-1 cursor-pointer ml-auto"
                 onClick={() => {
-                  setForgotStep('reset');
+                  setForgotStep("reset");
                   clearFields();
                 }}
               >
@@ -368,11 +406,15 @@ function Login() {
               Sign in
             </button>
           </form>
-          <NoAccount handleToggle={handleToggle} text="Don't have an account?" linkText="Sign up" />
+          <NoAccount
+            handleToggle={handleToggle}
+            text="Don't have an account?"
+            linkText="Sign up"
+          />
         </>
       )}
 
-      {forgotStep === 'none' && signUpStep === 'form' && (
+      {forgotStep === "none" && signUpStep === "form" && (
         <>
           <Divider />
           <Alts />
